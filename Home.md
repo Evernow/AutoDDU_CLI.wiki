@@ -1,5 +1,22 @@
 Welcome to the AutoDDU_CLI wiki!
 
+
+# What is DDU?
+
+Display Driver Uninstaller is a driver removal
+ utility that can help you completely uninstall AMD/Nvidia/Intel graphics card drivers and packages from your system, trying to remove all leftovers (including registry keys, folders and files, driver store). 
+
+The AMD/Nvidia/Intel video drivers can normally be uninstalled from the Windows Control panel or select the "clean install" option during installation, this driver uninstaller program was designed to be used when you need to thoroughly delete video card drivers and their related software. 
+
+The current effect after you use this driver removal tool will be similar as if its the first time you install a new driver just like a fresh, clean install of Windows. 
+
+The built in "clean install" functionality of the driver is NOT an alternative to DDU. DDU removes EVERYTHING related to the driver, and allows you to do a clean install properly. This will remove ANYTHING related to the driver (like GeForce Experience, AMD ReLive, etc)
+
+
+# How do I do it?
+
+This utility is meant to automate the process of DDU as much as possible. Read ahead.
+
 If we aren't saying to do something you do not have to do it. AutoDDU will disable the internet for you, it will create backup profile for you, it will enable safe mode for you, it will do everything UNLESS told otherwise.
 
 TO CLARIFY:
