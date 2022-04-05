@@ -60,6 +60,7 @@ NOTE: If your system is using a language other than English, you will be asked t
 
 ![image](https://user-images.githubusercontent.com/44484725/158029659-a88d4b4a-305a-47b9-a265-5e9d436b5922.png)
 
+(If not logged in, login to DDU profile, password is 1234  )
 
 7. Once logged in you open the AutoDDU_CLI icon on the desktop
 
