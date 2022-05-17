@@ -27,6 +27,8 @@ Let me repeat: Enable safe mode? This will do it for you. Create backup profile?
 
 ONLY UNLESS STATED OTHERWISE YOU DO NOT HAVE TO DO SOMETHING.
 
+Also this will not update Windows 10 users to Windows 11.
+
 What you do need to do:
 
 
