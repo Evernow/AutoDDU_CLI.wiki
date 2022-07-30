@@ -86,6 +86,8 @@ NOTE: If your system is using a language other than English, you will be asked t
 
 ![image](https://user-images.githubusercontent.com/44484725/158029809-edd7cd25-c4d2-45f7-8099-74a91d2f8a1a.png)
 
+NOTE: If after restart you cannot log into your normal user profile (try it first!) try logging into the BackupUserProfile created. **Only do this if the normal user profile you've always used doesn't work.**
+
 ---
 
 9. 
@@ -95,3 +97,11 @@ NOTE: If your system is using a language other than English, you will be asked t
 10. Go through driver installations if applicable. You do not need to launch AutoDDU_CLI, it'll open by itself
 
 ---
+
+11. Once AutoDDU is finished and it says in 10 minutes it'll close go ahead and close it. Something you may need to make sure of is that the refresh rate is set to the max of your monitor(s)
+
+If you have an NVIDIA desktop: https://community.microcenter.com/kb/articles/353-how-to-set-monitor-refresh-rate-in-the-nvidia-control-panel
+
+If you have an Intel iGPU (if you have a laptop with an Intel CPU follow this): Open the Intel Graphics Control Panel, Select Display.
+
+If you have an Intel iGPU (if you have a laptop with an AMD CPU follow this): https://www.amd.com/en/support/kb/faq/dh-005
