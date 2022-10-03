@@ -4,7 +4,7 @@ This is purely to keep track of them all..
 
 When a user configures their user profile to use OneDrive on creation (this does not happen if setup after creation) then folders will be located in OneDrive, while also existing in the normal location, but those "normal" locations do not have the proper and intended effect, and when trying to copy or access these OneDrive locations it fails in Safe mode. 
 
-## Solution / Workaround
+### Solution / Workaround
 
 We do not store anything important in user dependent files, instead 99% of what we use is stored in ProgramData which is provided by the [CSIDL](https://learn.microsoft.com/en-us/windows/win32/shell/csidl) API. And when we need to do something user specific we create a user for it, such as having AutoDDU on the desktop, we ourselves create a local user account with OneDrive disabled.
 
@@ -12,7 +12,7 @@ We do not store anything important in user dependent files, instead 99% of what 
 
 If a user were to restart multiple times and has a live account instead of a local one, upon trying to login they won't be able to login as we disable the internet. 
 
-## Solution / Workaround
+### Solution / Workaround
 
 Create a local user account so the cache is not used until DDU is over, and check for pending restarts prior to turning off the internet using the RestartPending() function.
 
@@ -20,7 +20,7 @@ Create a local user account so the cache is not used until DDU is over, and chec
 
 The Windows in German (does not apply if the ISO used is not in german) localizes the administrator group, meaning traditional add user to admin group used to add our user to the administrator group would not work.
 
-## Solution / Workaround
+### Solution / Workaround
 
 We check all the possible user groups in the system and compare them and see which one has the rights we need, and return that name to the function that runs the command to add the user to the intended group. More details in the AdminGroupName() function.
 
@@ -28,7 +28,7 @@ We check all the possible user groups in the system and compare them and see whi
 
 If there is pending Windows updates we can have a situation that when we restart we won't be landed in safe mode. 
 
-## Solution / Workaround
+### Solution / Workaround
 
 This is handled in two different ways. First we check to see if there's pending Windows updates to be installed in the PendingUpdatesCount() function, and if there are some then the user will be prompted to install them. Then we check to see if there's installed updates that have a pending restart with RestartPending() . 
 
@@ -38,7 +38,7 @@ Both of these functions are run multiple times, as I saw a case in the NVIDIA se
 
 Users can set higher security settings via GPO to enforce higher password standards, which will mean our user will not be created.
 
-## Solution / Workaround
+### Solution / Workaround
 
 We have a complicated password that is reasonably complex that fulfills most rules, while also making sure our user we plan to use was created correctly in VerifyDDUAccountCreated()
 
@@ -46,7 +46,7 @@ We have a complicated password that is reasonably complex that fulfills most rul
 
 I experienced a situation with a user in Belarus where his keyboard **appeared** to be producing ASCII characters, but they were characters that **looked** like ASCII, which meant the "Do it" and "I understand" prompts seemed to not be being answered, so AutoDDU kept asking them.
 
-## Solution / Workaround
+### Solution / Workaround
 
 We only ask for the above prompts if a user's Windows install is in English, this is checked in BadLanguage() , and if it is not in english instead of the above mentioned prompt there is a simple prompt to do enter in HandleOtherLanguages()
 
@@ -69,7 +69,7 @@ While common sense would indicate a GPU being supported would be easy to find ou
     Most cards in the 800M series have multiple variant with varying architectures (A card in this series can be Fermi, Kepler or Maxwell).
 
 
-## Solution / Workaround
+### Solution / Workaround
 
 Initially AutoDDU kept a database of these known problematic GPUs, but this became unfeasable to maintain, now we instead store a database of drivers and their supported GPU PCI IDs in [CommonSoftware](https://github.com/24HourSupport/CommonSoftware), and then load the JSONS and look for a driver that works for the GPU in question. If one is not found then [PCI-IDS](https://github.com/24HourSupport/CommonSoftware/blob/main/PCI-IDS.json) is checked for the architecture and we use the GFE API in FindOutOfBranchDriver(vendorid_deviceid) to get a driver if it is not considered end of life. 
 
@@ -78,7 +78,7 @@ Initially AutoDDU kept a database of these known problematic GPUs, but this beca
 
 If there is no GPU Driver installed then Windows provides useless information, only telling us it is a "Microsoft Basic Display Adapter"
 
-## Solution / Workaround
+### Solution / Workaround
 
 AutoDDU uses the WMI API to manually get the PCI IDs and compare them against the above mentioned PCI-IDS Database to get the info we need to get some useful info on what we need to do. 
 
@@ -86,7 +86,7 @@ AutoDDU uses the WMI API to manually get the PCI IDs and compare them against th
 
 If a user's battery dies inbetween an important step, all kinds of stupid crap can occur.
 
-## Solution / Workaround
+### Solution / Workaround
 
 Check checkBatteryLevel() and only continue if above 40%, have to be careful, UPS creates false positives sometimes unfortunately. 
 
@@ -94,7 +94,7 @@ Check checkBatteryLevel() and only continue if above 40%, have to be careful, UP
 
 If a user has Bitlocker setup where the encryption keys are on Microsoft's servers, upon restart and there being no internet Windows will ask the user to input their encryption key manually, and 9/10 the user doesn't even know Bitlocker is enabled, let alone knows their key.
 
-## Solution / Workaround
+### Solution / Workaround
 
 Disable Bitlocker before we disconnect the internet for three reboots in suspendbitlocker()
 
@@ -102,7 +102,7 @@ Disable Bitlocker before we disconnect the internet for three reboots in suspend
 
 If a user launches AutoDDU with little space remaining there's issues that are actually very hard to catch.
 
-## Solution / Workaround
+### Solution / Workaround
 
 Check for free space being literally the first thing in get_free_space()
 
@@ -110,7 +110,7 @@ Check for free space being literally the first thing in get_free_space()
 
 If we try to create a user profile that already exists this causes issues that can remain uncatched. 
 
-## Solution / Workaround
+### Solution / Workaround
 
 By default we just use the DDU name for our profile, but we check with findnottaken() to be sure it's not taken, and if it is we add a "U" to the name unless it is above the name limit established in BackupProfile(). 
 
