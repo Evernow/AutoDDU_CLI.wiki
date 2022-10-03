@@ -116,3 +116,20 @@ By default we just use the DDU name for our profile, but we check with findnotta
 
 This is why we have the "ProfileUsed" key in obtainsetting, because the name we use is not always certain. 
 
+# User launches AutoDDU multiple times
+
+A person can launch AutoDDU multiple times, causing all sorts of madness and permission issues which were SO MUCH FUCKING FUN TO TROUBLESHOOT BECAUSE THE LOG FILE WAS FOR SOME REASON HALF EMPTY LINES
+
+### Solution / Workaround
+
+This is handles in the singleinstance class stolen from stackoverflow, I don't know how it works, all I know is it works. 
+
+# Bad DNS 
+
+A person can have a bad DNS which cannot access github (most often the raw domain)
+
+### Solution / Workaround
+
+Implement own dns in download_helper which will force the use of 8.8.8.8 if an internet connection sales some times or user manually chooses it. This doesn't work with some VPNs that block other DNS, but those cases are easy to catch. Done by RandoNando
+
+
