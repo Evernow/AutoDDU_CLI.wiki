@@ -132,4 +132,35 @@ A person can have a bad DNS which cannot access github (most often the raw domai
 
 Implement own dns in download_helper which will force the use of 8.8.8.8 if an internet connection sales some times or user manually chooses it. This doesn't work with some VPNs that block other DNS, but those cases are easy to catch. Done by RandoNando
 
+# Dead network card causes thread hang
+
+If a person has a dead network card in the system, when we try to disable it in WMI, WMI will keep us hanging waiting for a response for all eternity. 
+
+### Solution / Workaround
+
+Launch WMI disabling a network card in its own individual thread with multiprocessing, and kill it if it exists for more than 10 seconds.
+
+# Kaspersky
+
+Kaspersky REALLY does not like the multiprocessing Python module. 
+
+### Solution / Workaround
+
+Alert user about Kaspersky with IsKasperskyInstalled() is all I've done. Contributors welcome. 
+
+# Powershell environment variables fuckups
+
+People can mess up Windows's default environment variables with powershell, causing us to fail when trying to run something in powershell.
+
+### Solution / Workaround
+
+Manually direct to powershell instead of depending on a user's environment variables to give it to us. 
+
+# Debloated Windows without Edge or IE cause internet request timeouts
+
+If a person does not have Edge or Internet Explorer, AutoDDU will fail to access some network requests
+
+### Solution / Workaround
+
+Move all of the requests needed to Github Actions and store it in CommonSoftware. 
 
