@@ -77,30 +77,23 @@ NOTE: If your system is using a language other than English, you will be asked t
 (If not logged in AFTER AUTODDU RESTARTS FOR YOU, login to DDU profile, password is Evident@Omega@Winnings4@Matted@Swear@Handled or 1234 for older versions of AutoDDU)
 
 ---
+7. You will likely see once you reboot the "Getting ready" part about creating a new user profile, however newer versions of AutoDDU start doing the DDU process automatically without being fully in, meaning the DDU process can finish **without you even seeing the desktop**.
 
-7. Once logged in you open the AutoDDU_CLI icon on the desktop
-
-![image](https://user-images.githubusercontent.com/44484725/158029787-660dca79-c8f6-4e5e-9a13-5ab1e35d1864.png)
-
----
-
-8. Let it run
-
-![image](https://user-images.githubusercontent.com/44484725/158029809-edd7cd25-c4d2-45f7-8099-74a91d2f8a1a.png)
-
-NOTE: If after restart you cannot log into your normal user profile (try it first!) try logging into the BackupUserProfile created. **Only do this if the normal user profile you've always used doesn't work.**
+You can see a black screen for up to 15 minutes, only force restart if this long has passed. If 15 minutes pass and you're still at a black screen then force restart.
 
 ---
+Once restarted (either automatically or manually) AutoDDU will open once you login to your normal user profile.
 
-9. 
+8. 
 
 ![image](https://user-images.githubusercontent.com/44484725/158029854-f3ec32a7-fc8c-417d-987c-267e63da9dda.png)
+---
 
-10. Go through driver installations if applicable. You do not need to launch AutoDDU_CLI, it'll open by itself
+9. Go through driver installations if applicable. You do not need to launch AutoDDU_CLI, it'll open by itself
 
 ---
 
-11. Once AutoDDU is finished and it says in 10 minutes it'll close go ahead and close it. Something you may need to make sure of is that the refresh rate is set to the max of your monitor(s)
+10. Once AutoDDU is finished and it says in 10 minutes it'll close go ahead and close it. Something you may need to make sure of is that the refresh rate is set to the max of your monitor(s)
 
 If you have an NVIDIA desktop: https://community.microcenter.com/kb/articles/353-how-to-set-monitor-refresh-rate-in-the-nvidia-control-panel
 
