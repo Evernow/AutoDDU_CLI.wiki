@@ -97,6 +97,6 @@ Once restarted (either automatically or manually) AutoDDU will open once you log
 
 If you have an NVIDIA desktop: https://community.microcenter.com/kb/articles/353-how-to-set-monitor-refresh-rate-in-the-nvidia-control-panel
 
-If you have an Intel iGPU (if you have a laptop with an Intel CPU follow this): Open the Intel Graphics Control Panel, Select Display.
+If you have an Intel iGPU or dGPU (if you have a laptop with an Intel CPU follow this): Open the Intel Graphics Control Panel, Select Display.
 
-If you have an Intel iGPU (if you have a laptop with an AMD CPU follow this): https://www.amd.com/en/support/kb/faq/dh-005
+If you have an AMD iGPU or dGPU (if you have a laptop with an AMD CPU follow this): https://www.amd.com/en/support/kb/faq/dh-005
