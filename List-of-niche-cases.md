@@ -1,5 +1,13 @@
 This is purely to keep track of them all..
 
+# User's system time is wrong
+
+If a system's time is wrong by enough of a margin, certain internet requests can and often will fail, and we will also have a situation where the drivers may not install because the certificate signature doesn't make sense. 
+
+### Solution / Workaround
+
+Initially AutoDDU verified the system's clock was correct with contacting NTP servers, however ironically this encountered issues on these systems because the connection would fail, which is likely the reason why their system time was incorrect in the first place. This is handled somewhat in download_helper() by it being able to handle bad certificate situations, but the driver installation issue is still present. The reality is that these issues are incredibly hard to properly automate fixes for without a system that has the problem reproduably 
+
 # Users with certain low thread CPUs (<= 2 threads) can face issues
 
 Specific details yet unknown. 
