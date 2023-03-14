@@ -1,5 +1,13 @@
 This is purely to keep track of them all..
 
+# Bad internet connection can cause random losses
+
+This was initially a major problem because in my naivity I used the requests python library, which due to what I could describe as a momentary lapse of judgement, they do not verify that the connection actually fucking finished: https://github.com/psf/requests/issues/4956
+
+### Solution / Workaround
+
+There were multiple different approaches to workaround this over the months, at a point there were three different downloaders in AutoDDU each used in its own cirucmstance, but as of v0.2.0 now it uses httpx, which fixes all known problems. 
+
 # GPU is too new to be supported in the current GPU driver branches
 
 Most affected is NVIDIA, but this affects AMD too, is that sometimes when they release a new GPU they do not include support for said GPU in the current driver branches which supports the rest of the drivers. The chika bot in CommonSoftware cannot realistically deal with these GPUs. 
