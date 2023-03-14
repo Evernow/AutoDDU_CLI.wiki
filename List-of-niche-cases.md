@@ -1,5 +1,15 @@
 This is purely to keep track of them all..
 
+# GPU is too new to be supported in the current GPU driver branches
+
+Most affected is NVIDIA, but this affects AMD too, is that sometimes when they release a new GPU they do not include support for said GPU in the current driver branches which supports the rest of the drivers. The chika bot in CommonSoftware cannot realistically deal with these GPUs. 
+
+### Solution / Workaround
+
+For NVIDIA AutoDDU can now use the Geforce Experience lookup API and with the given GPU's PCI ID give the proper driver download URL to download_helper(), after confirming the GPU is not in a known list of EOL architectures.
+
+For AMD there is no known solution for this, one has to handle these cases manually in CommonSoftware repo. 
+
 # AMD and Github IP address lookups often require HOST header
 
 Sometimes when falling into the DNS niche case, we end up doing IP address connections due to the very nature of the problem, however some domains such as Github's raw directories and some AMD's driver directories need the HTTP host header to specify the host and port, or else we're served garbage, which in the worst case can result in AutoDDU thinking we successfully downloaded a given file while in reality we downloaded an empty bin. 
