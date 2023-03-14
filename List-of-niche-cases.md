@@ -1,5 +1,13 @@
 This is purely to keep track of them all..
 
+# If a user highlights text (even just one character) the console hangs
+
+Discovered in the initial stages of development and was actually extremely difficult to track down, but in short, Windows's command prompt hangs the process in the console if a user highlights text (even just a single character), which can often happen by accident, causing AutoDDU where it can even stop running in the background when the buffer fills up. 
+
+### Solution / Workaround
+
+Use the ctypes API to disable the ability for a user to select any text. This is done near the beginning of mainpain(). This issue can be properly fixed when Windows 10 loses support, since Windows Terminal doesn't suffer from this problem. 
+
 # Bad internet connection can cause random losses
 
 This was initially a major problem because in my naivity I used the requests python library, which due to what I could describe as a momentary lapse of judgement, they do not verify that the connection actually fucking finished: https://github.com/psf/requests/issues/4956
