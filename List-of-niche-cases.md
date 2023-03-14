@@ -1,5 +1,14 @@
 This is purely to keep track of them all..
 
+# Win32_UserAccount doesn't function if Norwegian characters are used in system name
+
+Essentially the title, more info here: https://answers.microsoft.com/en-us/windows/forum/all/win32useraccount-doesnt-function-if-norwegian/d9a6dfb8-985c-4ef6-9fbc-7a70bc34f63d
+
+### Solution / Workaround
+
+Seems to have been fixed in Windows sometime after 22H2's release. No idea where specifically, but there's still code in AutoDDU to be able to detect whether we've created the necessary user account, so if a user encounters this AutoDDU should still fail gracefully. 
+
+
 # If a user highlights text (even just one character) the console hangs
 
 Discovered in the initial stages of development and was actually extremely difficult to track down, but in short, Windows's command prompt hangs the process in the console if a user highlights text (even just a single character), which can often happen by accident, causing AutoDDU where it can even stop running in the background when the buffer fills up. 
