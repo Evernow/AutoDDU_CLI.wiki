@@ -1,5 +1,13 @@
 This is purely to keep track of them all..
 
+# Users with certain low thread CPUs (<= 2 threads) can face issues
+
+Specific details yet unknown. 
+
+### Solution / Workaround
+
+Cannot provide specific information because I frankly have yet to track this down properly, only way we can handle this is in TestMultiprocessing() where it makes sure a given system can handle multiprocessing. 
+
 # Win32_UserAccount doesn't function if Norwegian characters are used in system name
 
 Essentially the title, more info here: https://answers.microsoft.com/en-us/windows/forum/all/win32useraccount-doesnt-function-if-norwegian/d9a6dfb8-985c-4ef6-9fbc-7a70bc34f63d
