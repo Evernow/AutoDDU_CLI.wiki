@@ -1,5 +1,23 @@
 This is purely to keep track of them all..
 
+# If a user never uses Edge at least once, Windows doesn't download needed certs.
+
+TLDR: If you don't use Edge at least once, Windows never installs the intermediate certificates used for websites, which affects apps like AutoDDU which didn't have the foresight to handle certificates themselves (instead I assumed I could let Windows handle it)
+
+Very interesting issue CommandMC reported to me with AutoDDU, which is def a niche case.
+
+You know how when you clean install Windows, usually the first thing you do is google something to download your browser (or just use Edge)? Well, it turns out this is actually important.
+
+Windows doesn't download all the certificates you would ordinarily use if you don't do something like this, which affects AutoDDU.
+
+CommandMC instead of doing that instead had the firefox installer on a USB stick and transferred it over, avoiding ever using Edge, which meant that Windows didn't download all the needed certificates used for websites (in specific the intermediate certificates). 
+
+So, AutoDDU doesn't have the functionality to do this, nor does Python, because usually people always use Edge/IE at least once.
+
+### Solution / Workaround
+
+AutoDDU as of v0.2.0 downloads Firefox's prebuilt certificates if it encounters a certificate problem, the likelihood of this happening was also reduced by re-implementing the downloading function with httpx, which uses certifi. 
+
 # OneDrive directories changing where folders are
 
 When a user configures their user profile to use OneDrive on creation (this does not happen if setup after creation) then folders will be located in OneDrive, while also existing in the normal location, but those "normal" locations do not have the proper and intended effect, and when trying to copy or access these OneDrive locations it fails in Safe mode. 
