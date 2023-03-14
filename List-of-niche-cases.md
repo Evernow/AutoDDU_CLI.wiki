@@ -1,5 +1,14 @@
 This is purely to keep track of them all..
 
+# User doesn't read instructions and tries to run AutoDDU raw (not in executable)
+
+Multiple times people would willy nilly clone this Github repo and think they're being the smartest person in the world by running it with their own Python install instead of the one included in the prebuilt executable. This is a very bad idea, there are countless assumptions in the code made with the notion that it runs in a frozen executable. 
+
+### Solution / Workaround 
+
+The function TestForStupidityPart43() protects against this by making sure AutoDDU is running as a frozen executable. 
+
+
 # If a user never uses Edge at least once, Windows doesn't download needed certs.
 
 TLDR: If you don't use Edge at least once, Windows never installs the intermediate certificates used for websites, which affects apps like AutoDDU which didn't have the foresight to handle certificates themselves (instead I assumed I could let Windows handle it)
