@@ -1,5 +1,13 @@
 This is purely to keep track of them all..
 
+# AMD and Github IP address lookups often require HOST header
+
+Sometimes when falling into the DNS niche case, we end up doing IP address connections due to the very nature of the problem, however some domains such as Github's raw directories and some AMD's driver directories need the HTTP host header to specify the host and port, or else we're served garbage, which in the worst case can result in AutoDDU thinking we successfully downloaded a given file while in reality we downloaded an empty bin. 
+
+### Solution / Workaround
+
+As of v0.2.0 this is properly handled in download_helper() by using python's built in urllib.parse function to split the url and get the needed host header, and pass it to the HTTP request for all URLs. 
+
 # User doesn't read instructions and tries to run AutoDDU raw (not in executable)
 
 Multiple times people would willy nilly clone this Github repo and think they're being the smartest person in the world by running it with their own Python install instead of the one included in the prebuilt executable. This is a very bad idea, there are countless assumptions in the code made with the notion that it runs in a frozen executable. 
